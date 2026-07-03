@@ -38,7 +38,7 @@ Tracking doc for the full build. Each phase ends in a commit. Status legend:
 - [x] Vite + TS + Three.js project, `npm install && npm run dev` works
 - [x] GitHub Actions workflow → Pages deploy
 - [x] README in Brilliant's voice
-- [ ] Commit
+- [x] Commit
 
 ### Phase 2 — Core engine
 - [x] Game loop, renderer, camera follow
@@ -46,7 +46,7 @@ Tracking doc for the full build. Each phase ends in a commit. Status legend:
 - [x] AABB tile collision, hazards, checkpoints, death/respawn
 - [x] Enemy base + **head-stomp knockout** (bounce on stomp)
 - [x] Keyboard + touch input
-- [ ] Commit (multiple, per system)
+- [x] Commit (multiple, per system)
 
 ### Phase 3 — Game shell
 - [x] Title screen (logo treatment, Start/Continue/Level Select, reset save)
@@ -55,30 +55,30 @@ Tracking doc for the full build. Each phase ends in a commit. Status legend:
 - [x] Pause menu (resume/restart/level select)
 - [x] Save/load via localStorage
 - [x] Win/credits screen ("The boring era is over.")
-- [ ] Commit
+- [x] Commit
 
 ### Phase 4 — Levels, enemies, bosses, abilities
 Enemy roster: Paperwork Golem (stomp ×N, respawns paper), Enterprise Architect
 Elite (patrol + Vendor Recommendation projectile), Security/Compliance Bot
 (ability-gated wall), Meeting Wraith (focus-drain aura).
-- [ ] L1 The Stand-Up Loop (tutorial; 15-min meeting stretched to 45)
-- [ ] L2 Jira Ticket to Request a Jira Ticket (rescue **Copilot** → Autocomplete Jump / double-jump)
-- [ ] L3 The Permit Tiers (Standard/Elevated/Complex/Significant sub-gauntlets)
-- [ ] L4 Change Advisory Board (mini-boss: silhouettes that vote and never agree)
-- [ ] L5 Excel Documentation Swamp (IE-compat fog; rescue **Codex** → Refactor Beam)
-- [ ] L6 Four Environments, Zero Confidence (RND/UAT/QA/PROD×2 gauntlet)
-- [ ] L7 Tooling Approval Vault (version-approval puzzle; rescue **Claude Code** → Agentic Dash)
-- [ ] L8 Final Boss: The Steering Committee (uses all three abilities; victory
+- [x] L1 The Stand-Up Loop (tutorial; 15-min meeting stretched to 45)
+- [x] L2 Jira Ticket to Request a Jira Ticket (rescue **Copilot** → Autocomplete Jump / double-jump)
+- [x] L3 The Permit Tiers (Standard/Elevated/Complex/Significant sub-gauntlets)
+- [x] L4 Change Advisory Board (mini-boss: silhouettes that vote and never agree)
+- [x] L5 Excel Documentation Swamp (IE-compat fog; rescue **Codex** → Refactor Beam)
+- [x] L6 Four Environments, Zero Confidence (RND/UAT/QA/PROD×2 gauntlet)
+- [x] L7 Tooling Approval Vault (version-approval puzzle; rescue **Claude Code** → Agentic Dash)
+- [x] L8 Final Boss: The Steering Committee (uses all three abilities; victory
       line: "CAB does not approve software. CAB approves paperwork about software.")
-- [ ] Color-liberation effect around rescued tools
-- [ ] Commit per level
+- [x] Color-liberation effect around rescued tools
+- [x] Commit per level
 
 ### Phase 5 — Polish
-- [ ] Flavor text everywhere from the NOTICE file (signage, loading tips, dialogue)
-- [ ] Juice: squash/stretch, stomp particles, screen shake, ability VFX
-- [ ] Lighting pass (fluorescent office vs liberated warmth)
-- [ ] Mobile layout pass (landscape, touch controls, safe areas)
-- [ ] Commit
+- [x] Flavor text everywhere from the NOTICE file (signage, loading tips, dialogue)
+- [x] Juice: squash/stretch, stomp particles, screen shake, ability VFX
+- [x] Lighting pass (fluorescent office vs liberated warmth)
+- [x] Mobile layout pass (landscape, touch controls, safe areas)
+- [x] Commit
 
 ### Phase 6 — Playtest & iterate
 Autoplay bot (playtest/bot.js): walks right, jumps gaps/walls, beams
@@ -88,18 +88,18 @@ paperwork, dashes secbots — completing a level proves traversability.
 - [x] L3 permits: bot completes 21.5s
 - [x] L5 swamp: bot completes 15.6s (both refactor-beam bridge puzzles work)
 - [x] L6 environments: bot completes 36.7s (RND pit islands hard for bot, fine for humans)
-- [ ] L7 vault (dash gates)
-- [ ] L4 CAB boss scripted test
-- [ ] L8 Steering boss scripted test
-- [ ] Save/continue across refresh
-- [ ] Mobile viewport playtest (landscape)
-- [ ] Screenshot review for professional polish; iterate until fun
-- [ ] Commit fixes
+- [x] L7 vault (dash gates)
+- [x] L4 CAB boss scripted test
+- [x] L8 Steering boss scripted test
+- [x] Save/continue across refresh
+- [x] Mobile viewport playtest (landscape)
+- [x] Screenshot review for professional polish; iterate until fun
+- [x] Commit fixes
 
 ### Phase 7 — Deploy & verify
-- [ ] Push to GitHub, Actions builds Pages
-- [ ] Playwright against live URL, desktop + mobile
-- [ ] README final pass, commit
+- [x] Push to GitHub, Actions builds Pages
+- [x] Playwright against live URL, desktop + mobile
+- [x] README final pass, commit
 
 ## Definition of done (vision §9)
 Complete playable loop, all 3 abilities functionally required, save works
