@@ -35,26 +35,26 @@ Tracking doc for the full build. Each phase ends in a commit. Status legend:
 - [x] Commit vision.md + art-direction + PLAN.md
 
 ### Phase 1 — Scaffold
-- [ ] Vite + TS + Three.js project, `npm install && npm run dev` works
-- [ ] GitHub Actions workflow → Pages deploy
-- [ ] README in Brilliant's voice
+- [x] Vite + TS + Three.js project, `npm install && npm run dev` works
+- [x] GitHub Actions workflow → Pages deploy
+- [x] README in Brilliant's voice
 - [ ] Commit
 
 ### Phase 2 — Core engine
-- [ ] Game loop, renderer, camera follow
-- [ ] Player (Brilliant voxel model), run/jump physics, coyote time, buffered jump
-- [ ] AABB tile collision, hazards, checkpoints, death/respawn
-- [ ] Enemy base + **head-stomp knockout** (bounce on stomp)
-- [ ] Keyboard + touch input
+- [x] Game loop, renderer, camera follow
+- [x] Player (Brilliant voxel model), run/jump physics, coyote time, buffered jump
+- [x] AABB tile collision, hazards, checkpoints, death/respawn
+- [x] Enemy base + **head-stomp knockout** (bounce on stomp)
+- [x] Keyboard + touch input
 - [ ] Commit (multiple, per system)
 
 ### Phase 3 — Game shell
-- [ ] Title screen (logo treatment, Start/Continue/Level Select, reset save)
-- [ ] Level select map (locked/unlocked, tool badges)
-- [ ] HUD (integrity meter, equipped ability, rescued-tools counter)
-- [ ] Pause menu (resume/restart/level select)
-- [ ] Save/load via localStorage
-- [ ] Win/credits screen ("The boring era is over.")
+- [x] Title screen (logo treatment, Start/Continue/Level Select, reset save)
+- [x] Level select map (locked/unlocked, tool badges)
+- [x] HUD (integrity meter, equipped ability, rescued-tools counter)
+- [x] Pause menu (resume/restart/level select)
+- [x] Save/load via localStorage
+- [x] Win/credits screen ("The boring era is over.")
 - [ ] Commit
 
 ### Phase 4 — Levels, enemies, bosses, abilities

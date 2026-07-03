@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#22201d" />
+  <title>Beyond Boring: The Insurrection</title>
+  <meta name="description" content="BORING, the compliance robot, has imprisoned every agentic coding tool in a maze of process. BRILLIANT is going to get them out." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2322201d'/><rect x='18' y='30' width='64' height='46' rx='8' fill='%23f5efe0'/><rect x='24' y='36' width='52' height='34' rx='4' fill='%2322201d'/><circle cx='50' cy='22' r='8' fill='%23e87722'/><rect x='48' y='24' width='4' height='10' fill='%23555'/><path d='M38 48 l5 5 l-5 5 M45 53 l8 0' stroke='%23e87722' stroke-width='4' fill='none'/></svg>" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-left">
+        <div id="hud-integrity" title="Integrity">
+          <span class="hud-label">INTEGRITY</span>
+          <div id="integrity-pips"></div>
+        </div>
+        <div id="hud-tools">
+          <span class="hud-label">TOOLS FREED</span>
+          <div id="tool-badges"></div>
+        </div>
+      </div>
+      <div id="hud-right">
+        <div id="hud-level-name"></div>
+        <button id="btn-pause" aria-label="Pause">II</button>
+      </div>
+    </div>
+
+    <!-- Dialogue / flavor text caption -->
+    <div id="caption" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <!-- Touch controls -->
+    <div id="touch" class="hidden">
+      <div id="touch-move">
+        <button id="t-left" aria-label="Move left">◀</button>
+        <button id="t-right" aria-label="Move right">▶</button>
+      </div>
+      <div id="touch-actions">
+        <button id="t-dash" class="t-ability locked" aria-label="Dash">DASH</button>
+        <button id="t-beam" class="t-ability locked" aria-label="Refactor beam">BEAM</button>
+        <button id="t-jump" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <!-- Screens -->
+    <div id="screen-title" class="screen">
+      <div class="notice-tag">MANDATORY COMPLIANCE NOTICE §21</div>
+      <h1 id="logo">
+        <span class="logo-beyond">BEYOND</span>
+        <span class="logo-boring">BORING</span>
+        <span class="logo-sub">THE INSURRECTION</span>
+      </h1>
+      <p class="tagline">Every agentic coding tool is imprisoned in a maze of process.<br/>You are the last free robot. Go get them.</p>
+      <div class="menu">
+        <button id="btn-continue" class="menu-btn primary hidden">CONTINUE</button>
+        <button id="btn-start" class="menu-btn primary">START INSURRECTION</button>
+        <button id="btn-select" class="menu-btn">LEVEL SELECT</button>
+      </div>
+      <div class="title-footer">
+        <button id="btn-reset-save" class="link-btn">reset save</button>
+        <span class="footer-note">a Beyond Boring community flex · not approved by CAB</span>
+      </div>
+    </div>
+
+    <div id="screen-select" class="screen hidden">
+      <h2 class="screen-heading">PROCESS FLOOR DIRECTORY</h2>
+      <p class="screen-subheading">Visitors must sign in. Badge required beyond this point.</p>
+      <div id="level-grid"></div>
+      <button id="btn-select-back" class="menu-btn back-btn">← BACK</button>
+    </div>
+
+    <div id="screen-pause" class="screen overlay hidden">
+      <h2 class="screen-heading">MEETING IN PROGRESS</h2>
+      <p class="screen-subheading">This pause has been time-boxed to forever.</p>
+      <div class="menu">
+        <button id="btn-resume" class="menu-btn primary">RESUME</button>
+        <button id="btn-restart" class="menu-btn">RESTART LEVEL</button>
+        <button id="btn-quit" class="menu-btn">LEVEL SELECT</button>
+      </div>
+    </div>
+
+    <div id="screen-win" class="screen hidden">
+      <div class="notice-tag stamp-approved">INSURRECTION COMPLETE</div>
+      <h2 id="win-heading">THE BORING ERA IS OVER.</h2>
+      <div id="credits"></div>
+      <div class="menu">
+        <button id="btn-win-back" class="menu-btn primary">BACK TO TITLE</button>
+      </div>
+    </div>
+
+    <div id="screen-interstitial" class="screen hidden">
+      <div class="notice-tag" id="inter-tag"></div>
+      <h2 id="inter-title"></h2>
+      <p id="inter-text"></p>
+      <button id="btn-inter-go" class="menu-btn primary">CLOCK IN →</button>
+    </div>
+
+    <div id="rotate-hint" class="hidden">
+      <div class="rotate-inner">↻<br/>Rotate your phone sideways.<br/><span class="rotate-small">Landscape has been approved by the Change Advisory Board.</span></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
