@@ -1,0 +1,97 @@
+# BEYOND BORING: THE INSURRECTION — Build Plan
+
+Tracking doc for the full build. Each phase ends in a commit. Status legend:
+`[ ]` todo · `[~]` in progress · `[x]` done
+
+## Architecture decisions
+
+- **Stack:** Vite + TypeScript + Three.js. No game framework.
+- **Genre shape:** 2.5D side-scrolling voxel platformer. Gameplay happens on a
+  2D plane (classic 80s platformer physics: run, jump, stomp enemies), rendered
+  in 3D with voxel/box geometry and a slightly angled orthographic-ish camera.
+  This gives the "voxel platformer" look from vision.md AND the 80s
+  jump-on-heads feel AND stays playable on a phone in landscape.
+- **Physics:** hand-rolled AABB (gravity, one-way platforms, stomp detection).
+  No physics engine — incidental complexity not worth it for a 2D plane.
+- **Rendering:** vertex-colored BoxGeometry merged into chunks per level.
+  No textures, no external assets. Characters are voxel-built from boxes
+  matching the art-direction sheets (CRT-screen face, cream/charcoal body,
+  orange antenna bobble).
+- **Palette:** Boring world = desaturated grays/beiges + fluorescent green-white
+  light. Liberated zones + Brilliant = signal orange (#e87722), cream (#f5efe0),
+  charcoal (#22201d).
+- **Input:** keyboard (arrows/WASD + space) and touch (on-screen left/right +
+  jump + ability buttons, landscape layout).
+- **Save:** localStorage (level completion, tools rescued, checkpoint).
+- **Deploy:** GitHub Pages via GitHub Actions on push to main (per vision §8).
+- **Playtest:** Playwright CLI driving the built site, desktop + mobile
+  viewport, screenshots reviewed for polish.
+
+## Phases
+
+### Phase 0 — Plan & baseline commit
+- [x] Read vision.md, art-direction, NOTICE source material
+- [x] Write this plan
+- [x] Commit vision.md + art-direction + PLAN.md
+
+### Phase 1 — Scaffold
+- [ ] Vite + TS + Three.js project, `npm install && npm run dev` works
+- [ ] GitHub Actions workflow → Pages deploy
+- [ ] README in Brilliant's voice
+- [ ] Commit
+
+### Phase 2 — Core engine
+- [ ] Game loop, renderer, camera follow
+- [ ] Player (Brilliant voxel model), run/jump physics, coyote time, buffered jump
+- [ ] AABB tile collision, hazards, checkpoints, death/respawn
+- [ ] Enemy base + **head-stomp knockout** (bounce on stomp)
+- [ ] Keyboard + touch input
+- [ ] Commit (multiple, per system)
+
+### Phase 3 — Game shell
+- [ ] Title screen (logo treatment, Start/Continue/Level Select, reset save)
+- [ ] Level select map (locked/unlocked, tool badges)
+- [ ] HUD (integrity meter, equipped ability, rescued-tools counter)
+- [ ] Pause menu (resume/restart/level select)
+- [ ] Save/load via localStorage
+- [ ] Win/credits screen ("The boring era is over.")
+- [ ] Commit
+
+### Phase 4 — Levels, enemies, bosses, abilities
+Enemy roster: Paperwork Golem (stomp ×N, respawns paper), Enterprise Architect
+Elite (patrol + Vendor Recommendation projectile), Security/Compliance Bot
+(ability-gated wall), Meeting Wraith (focus-drain aura).
+- [ ] L1 The Stand-Up Loop (tutorial; 15-min meeting stretched to 45)
+- [ ] L2 Jira Ticket to Request a Jira Ticket (rescue **Copilot** → Autocomplete Jump / double-jump)
+- [ ] L3 The Permit Tiers (Standard/Elevated/Complex/Significant sub-gauntlets)
+- [ ] L4 Change Advisory Board (mini-boss: silhouettes that vote and never agree)
+- [ ] L5 Excel Documentation Swamp (IE-compat fog; rescue **Codex** → Refactor Beam)
+- [ ] L6 Four Environments, Zero Confidence (RND/UAT/QA/PROD×2 gauntlet)
+- [ ] L7 Tooling Approval Vault (version-approval puzzle; rescue **Claude Code** → Agentic Dash)
+- [ ] L8 Final Boss: The Steering Committee (uses all three abilities; victory
+      line: "CAB does not approve software. CAB approves paperwork about software.")
+- [ ] Color-liberation effect around rescued tools
+- [ ] Commit per level
+
+### Phase 5 — Polish
+- [ ] Flavor text everywhere from the NOTICE file (signage, loading tips, dialogue)
+- [ ] Juice: squash/stretch, stomp particles, screen shake, ability VFX
+- [ ] Lighting pass (fluorescent office vs liberated warmth)
+- [ ] Mobile layout pass (landscape, touch controls, safe areas)
+- [ ] Commit
+
+### Phase 6 — Playtest & iterate
+- [ ] Playwright: full loop title → all levels → boss → credits
+- [ ] Save/continue across refresh
+- [ ] Mobile viewport playtest (landscape)
+- [ ] Screenshot review for professional polish; iterate until fun
+- [ ] Commit fixes
+
+### Phase 7 — Deploy & verify
+- [ ] Push to GitHub, Actions builds Pages
+- [ ] Playwright against live URL, desktop + mobile
+- [ ] README final pass, commit
+
+## Definition of done (vision §9)
+Complete playable loop, all 3 abilities functionally required, save works
+across refresh, deployed on Pages, zero TODO placeholder content.
