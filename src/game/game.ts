@@ -395,6 +395,20 @@ export class GameSession {
     }
   }
 
+  /** Playtest introspection/driving (window.__bbti). */
+  snapshot(): { x: number; y: number; hp: number; abilities: string[]; bossDefeated: boolean | null; completing: boolean } {
+    return {
+      x: this.player.x, y: this.player.y, hp: this.player.hp,
+      abilities: [...this.abilities],
+      bossDefeated: this.boss ? this.boss.defeated : null,
+      completing: this.completing,
+    };
+  }
+
+  teleport(x: number, y: number): void {
+    this.player.spawnAt(x, y);
+  }
+
   resize(w: number, h: number): void {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

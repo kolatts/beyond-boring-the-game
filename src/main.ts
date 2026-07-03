@@ -160,6 +160,37 @@ onResize();
 
 // ── Main loop ────────────────────────────────────────────────────────
 
+// ── Dev/playtest hooks ───────────────────────────────────────────────
+// ?level=vault&tools=copilot,codex jumps straight into a level.
+// window.__bbti exposes read/drive access for automated playtesting.
+
+const qs = new URLSearchParams(location.search);
+const qsLevel = qs.get('level');
+if (qsLevel && levelById(qsLevel)) {
+  const tools = (qs.get('tools')?.split(',').filter(Boolean) ?? []) as ToolId[];
+  save = loadSave();
+  save.tools = [...new Set([...save.tools, ...tools])];
+  writeSave(save);
+}
+
+declare global {
+  interface Window {
+    __bbti?: {
+      state: () => string;
+      session: () => GameSession | null;
+      start: (id: string) => void;
+    };
+  }
+}
+window.__bbti = {
+  state: () => state,
+  session: () => session,
+  start: (id: string) => {
+    const def = levelById(id);
+    if (def) startLevel(def);
+  },
+};
+
 let last = performance.now();
 function frame(now: number): void {
   requestAnimationFrame(frame);
@@ -179,4 +210,8 @@ function frame(now: number): void {
 }
 requestAnimationFrame(frame);
 
-toTitle();
+if (qsLevel && levelById(qsLevel)) {
+  startLevel(levelById(qsLevel)!);
+} else {
+  toTitle();
+}

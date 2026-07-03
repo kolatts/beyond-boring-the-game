@@ -35,8 +35,8 @@ export class CabBoss implements Boss {
   private introShown = false;
 
   constructor(worldWidth: number) {
-    // dais + table at the right side
-    const daisX = worldWidth - 14;
+    // dais + table at the right side (clear of the exit door)
+    const daisX = worldWidth - 16;
     const table = new THREE.Mesh(
       new THREE.BoxGeometry(11, 0.5, 1.6),
       new THREE.MeshLambertMaterial({ color: 0x4a463e })
@@ -88,10 +88,11 @@ export class CabBoss implements Boss {
     this.stamp.add(handle, head);
     this.group.add(this.stamp);
 
+    // hover above the arena platforms (see L4 map: y3 @13-17, y5 @21-25, y3 @29-33)
     this.stampSpots = [
-      { x: worldWidth * 0.45, y: 6.3 },
-      { x: worldWidth * 0.28, y: 8.3 },
-      { x: worldWidth * 0.62, y: 8.3 },
+      { x: 15, y: 4.7 },
+      { x: 23, y: 6.9 },
+      { x: 31, y: 4.7 },
     ];
     this.placeStamp(0);
   }
@@ -241,7 +242,9 @@ export class SteeringBoss implements Boss {
       if (this.vulnerable) ctx.toast('THE COMMITTEE LEANS IN TO REVIEW YOU');
     }
 
-    const targetHeadY = this.vulnerable ? 2.6 : 3.9;
+    // phase 2 the committee only half-bows — you need the refactored paperwork
+    // bridge (or a platform) to reach the head; phases 1/3 bow into ground reach
+    const targetHeadY = this.vulnerable ? (phase === 2 ? 5.2 : 2.6) : 3.9;
     this.overlord.head.position.y += (targetHeadY - this.overlord.head.position.y) * Math.min(1, dt * 4);
     this.overlord.head.rotation.x = this.vulnerable ? 0.35 : Math.sin(this.headBob) * 0.05;
     this.overlord.group.position.y = 1 + Math.sin(this.headBob * 0.8) * 0.05;
