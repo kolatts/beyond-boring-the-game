@@ -56,6 +56,7 @@ export class GameSession {
   private respawning = false;
   private liberateLight: THREE.PointLight | null = null;
   private exitLintel: THREE.Mesh | null = null;
+  private keyLight!: THREE.DirectionalLight;
   abilities: Set<ToolId>;
 
   constructor(def: LevelDef, abilities: Set<ToolId>, ui: UIBridge) {
@@ -66,12 +67,17 @@ export class GameSession {
     this.scene.add(this.world.group);
     this.particles = new Particles(this.scene);
 
-    // lighting: flat fluorescent gloom
-    const hemi = new THREE.HemisphereLight(0xf4f7ec, 0x6a665c, 1.05);
+    // lighting: bright fluorescent office wash + a keylight with soft shadows
+    const hemi = new THREE.HemisphereLight(0xf7faf0, 0x7d7869, 1.5);
     this.scene.add(hemi);
-    const dir = new THREE.DirectionalLight(0xfffbee, 1.3);
-    dir.position.set(6, 14, 10);
-    this.scene.add(dir);
+    this.keyLight = new THREE.DirectionalLight(0xfff6e0, 1.9);
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.set(1024, 1024);
+    const sc = this.keyLight.shadow.camera;
+    sc.left = -20; sc.right = 20; sc.top = 14; sc.bottom = -12;
+    sc.near = 1; sc.far = 60;
+    this.keyLight.shadow.bias = -0.002;
+    this.scene.add(this.keyLight, this.keyLight.target);
     this.scene.background = new THREE.Color(def.wallColor ?? 0x767163);
     const fog = def.fog ?? { color: def.wallColor ?? 0x767163, near: 14, far: 46 };
     this.scene.fog = new THREE.Fog(fog.color, fog.near, fog.far);
@@ -155,6 +161,10 @@ export class GameSession {
 
     this.player.onHurt = (hp) => ui.setIntegrity(hp, MAX_HP);
     this.player.onDeath = () => this.handleDeath();
+    this.world.onPaperworkRevert = (x, y) => {
+      this.particles.burst(x, y, 12, C.paperwork, { speed: 3, up: 2 });
+      ui.toast('THE PAPERWORK REASSERTS ITSELF');
+    };
 
     ui.setIntegrity(this.player.hp, MAX_HP);
     ui.setTools(this.abilities);
@@ -269,6 +279,7 @@ export class GameSession {
       }
     }
 
+    this.world.update(dt, { x: this.player.x, y: this.player.y, w: 0.6, h: 1.3 });
     this.updateProps(dt);
     this.particles.update(dt);
     this.updateCamera(dt);
@@ -318,7 +329,7 @@ export class GameSession {
             prop.core.rotation.y += dt * 1.5;
             prop.core.position.y = 0.85 + Math.sin(this.elapsed * 2.5) * 0.08;
           }
-          if (d < 1.3 && !prop.used && this.def.tool) {
+          if (d < 1.8 && !prop.used && this.def.tool) {
             prop.used = true;
             this.rescueTool(prop);
           }
@@ -389,6 +400,10 @@ export class GameSession {
     }
 
     cam.lookAt(cam.position.x, cam.position.y - 1.4, 0);
+
+    // keylight tracks the camera so the shadow frustum stays tight
+    this.keyLight.position.set(cam.position.x + 4, cam.position.y + 14, 6);
+    this.keyLight.target.position.set(cam.position.x, cam.position.y - 2, 0);
 
     if (this.liberateLight && this.liberateLight.intensity > 8) {
       this.liberateLight.intensity -= dt * 14;

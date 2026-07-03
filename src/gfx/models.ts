@@ -76,7 +76,9 @@ export function buildBrilliant(): RobotRig {
 
   const head = screenHead(0.66, 0.5, 0.5, C.paper, faces.faceBrilliant());
   head.position.y = 1.05;
-  head.add(Object.assign(antenna(), { position: new THREE.Vector3(0, 0.25, 0) }));
+  const ant = antenna();
+  ant.position.set(0, 0.25, 0);
+  head.add(ant);
 
   group.add(legL, legR, body, armL, armR, head);
   const faceScreen = head.children[1] as THREE.Mesh;
@@ -320,7 +322,9 @@ export function buildOverlord(): { group: THREE.Group; head: THREE.Group; core: 
   shoulderR.position.x = 1.35;
   const head = screenHead(1.1, 0.85, 0.85, C.grayDark, faces.faceOverlord());
   head.position.y = 3.9;
-  head.add(Object.assign(antenna(C.danger, 0.2), { position: new THREE.Vector3(0, 0.44, 0) }));
+  const ant = antenna(C.danger, 0.2);
+  ant.position.set(0, 0.44, 0);
+  head.add(ant);
   group.add(base, mid, chest, core, shoulderL, shoulderR, head);
   return { group, head, core };
 }

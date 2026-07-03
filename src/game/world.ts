@@ -38,6 +38,13 @@ export class World {
   private tileToInstance = new Map<number, TileInstance>();
   group = new THREE.Group();
   liberatedZones: { x: number; y: number; r: number }[] = [];
+  private refactors: {
+    timer: number;
+    original: { x: number; y: number }[];
+    bridge: { x: number; y: number }[];
+    instances: TileInstance[];
+  }[] = [];
+  onPaperworkRevert: ((x: number, y: number) => void) | null = null;
 
   constructor(def: LevelDef) {
     this.parse(def);
@@ -155,7 +162,52 @@ export class World {
     });
     this.blocks.instanceMatrix.needsUpdate = true;
     if (this.blocks.instanceColor) this.blocks.instanceColor.needsUpdate = true;
+
+    // Refactored infrastructure is temporary. The paperwork reasserts itself.
+    this.refactors.push({ timer: 8, original: group, bridge, instances: freed });
     return bridge;
+  }
+
+  /** Tick bridge timers; expired bridges revert to the original paperwork.
+   *  `avoid` (the player's AABB) postpones a revert that would entomb them. */
+  update(dt: number, avoid?: { x: number; y: number; w: number; h: number }): void {
+    for (let i = this.refactors.length - 1; i >= 0; i--) {
+      const rf = this.refactors[i];
+      rf.timer -= dt;
+      if (rf.timer > 0) continue;
+      if (avoid && rf.original.some((o) =>
+        o.x + 1 > avoid.x - avoid.w / 2 && o.x < avoid.x + avoid.w / 2 &&
+        o.y + 1 > avoid.y && o.y < avoid.y + avoid.h)) {
+        rf.timer = 0.5;
+        continue;
+      }
+      this.refactors.splice(i, 1);
+      // clear bridge tiles (only if still ours)
+      for (const b of rf.bridge) {
+        if (this.grid[b.y][b.x] === Tile.Refactored) this.grid[b.y][b.x] = Tile.Empty;
+        this.tileToInstance.delete(this.key(b.x, b.y));
+      }
+      // restore the paperwork formation
+      const m = new THREE.Matrix4();
+      const col = new THREE.Color();
+      rf.original.forEach((o, j) => {
+        this.grid[o.y][o.x] = Tile.Paperwork;
+        const inst = rf.instances[j];
+        if (inst) {
+          m.identity().setPosition(o.x + 0.5, o.y + 0.5, 0);
+          this.blocks.setMatrixAt(inst.index, m);
+          col.setHex(C.paperwork).offsetHSL(0, 0, ((o.x * 7 + o.y * 13) % 5) * 0.015 - 0.03);
+          this.blocks.setColorAt(inst.index, col);
+          inst.x = o.x; inst.y = o.y;
+          inst.baseColor = col.clone();
+          this.tileToInstance.set(this.key(o.x, o.y), inst);
+        }
+      });
+      this.blocks.instanceMatrix.needsUpdate = true;
+      if (this.blocks.instanceColor) this.blocks.instanceColor.needsUpdate = true;
+      const first = rf.original[0];
+      if (first) this.onPaperworkRevert?.(first.x + 0.5, first.y + 0.5);
+    }
   }
 
   private buildMeshes(def: LevelDef): void {
@@ -241,8 +293,16 @@ export class World {
     const wallMat = new THREE.MeshLambertMaterial({ color: def.wallColor ?? 0x716c61 });
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.5, h * 3), wallMat);
     wall.position.set(w / 2, h / 2, -8);
-    wall.receiveShadow = true;
     this.group.add(wall);
+
+    // Foundation slab below the floor line — gives the office a base so the
+    // area under the ground doesn't read as void (pits still read as pits).
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(w + 30, 8, 3),
+      new THREE.MeshLambertMaterial({ color: 0x59554c })
+    );
+    slab.position.set(w / 2, -4.2, -1.8);
+    this.group.add(slab);
 
     // Cubicle silhouette rows (two depths for parallax feel)
     const rows: { z: number; color: number; step: number; hmin: number; hvar: number }[] = [

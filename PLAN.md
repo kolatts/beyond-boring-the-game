@@ -81,7 +81,16 @@ Elite (patrol + Vendor Recommendation projectile), Security/Compliance Bot
 - [ ] Commit
 
 ### Phase 6 — Playtest & iterate
-- [ ] Playwright: full loop title → all levels → boss → credits
+Autoplay bot (playtest/bot.js): walks right, jumps gaps/walls, beams
+paperwork, dashes secbots — completing a level proves traversability.
+- [x] L1 standup: bot completes 12.2s
+- [x] L2 jira: bot completes 24.1s (copilot rescue + double-jump gate work)
+- [x] L3 permits: bot completes 21.5s
+- [x] L5 swamp: bot completes 15.6s (both refactor-beam bridge puzzles work)
+- [x] L6 environments: bot completes 36.7s (RND pit islands hard for bot, fine for humans)
+- [ ] L7 vault (dash gates)
+- [ ] L4 CAB boss scripted test
+- [ ] L8 Steering boss scripted test
 - [ ] Save/continue across refresh
 - [ ] Mobile viewport playtest (landscape)
 - [ ] Screenshot review for professional polish; iterate until fun
