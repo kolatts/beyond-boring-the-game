@@ -92,6 +92,8 @@ const L2: LevelDef = {
   memo: 'Before running any command in a non-local environment, your team must\nfirst raise a Jira ticket requesting permission to raise a Jira ticket.\n\nApproval chain for --force: the CCO, the VP of Engineering,\ntwo (2) independent auditors, and your mother.',
   quip: 'The ticket to request a ticket got rejected for missing a ticket. Copilot\'s in here somewhere.',
   outro: 'Ticket closed as WON\'T FIX. The fix: leaving.',
+  wallColor: 0x6d7178,
+  accentTiles: 0x5b7a8c,
   tool: 'copilot',
   toolQuip: '"I\'ve been approved for eight months. Approved to do NOTHING." — AUTOCOMPLETE JUMP acquired! Press JUMP again in mid-air.',
   signs: [
@@ -127,6 +129,8 @@ const L3: LevelDef = {
   memo: 'All changes require a permit: STANDARD (10 business days),\nELEVATED (20), COMPLEX (30), or SIGNIFICANT (45).\n\nPermit tier is determined by a committee that meets quarterly\nto decide when to meet.',
   quip: 'Four permit tiers between me and the CAB. Autocomplete Jump, don\'t fail me now.',
   outro: 'All four permits acquired. None of them were checked.',
+  wallColor: 0x7d7466,
+  accentTiles: 0x8c6f4a,
   signs: [
     'TIER: STANDARD — allow 10 business days',
     'TIER: ELEVATED — allow 20 business days. The days are not consecutive.',
@@ -160,6 +164,8 @@ const L4: LevelDef = {
   memo: 'The Board will now vote on your change.\nThe Board consists of twelve members. None agree. All object.\n\nRemember: CAB does not approve software.\nCAB approves paperwork about software.\n\nOBJECTIVE: grab the STAMP, carry it to the glowing PODIUM. ×3.',
   quip: 'Twelve silhouettes, one vote each, zero agreement. I just need the paperwork to LOOK complete.',
   outro: 'Motion carries. Nobody knows what the motion was.',
+  wallColor: 0x524e47,
+  accentTiles: 0x3d3a35,
   boss: 'cab',
   signs: ['QUORUM REACHED. UNFORTUNATELY. (Stamp → podium. Make it look complete.)'],
   rows: [
@@ -225,6 +231,8 @@ const L6: LevelDef = {
   memo: 'Testing shall proceed through RND (no useful data permitted),\nUAT (also restricted, despite the name), QA (does not match production),\nand PROD — of which there are two (2). Identical. Unexplainable.\n\nDORA metrics place this organization in a tier below Low.\nThe researchers left it blank.',
   quip: 'Four environments and the only one with real data is the incident channel.',
   outro: 'Deployed through all four environments. Confidence achieved: zero. Shipping anyway.',
+  wallColor: 0x6d7568,
+  accentTiles: 0x5f7a5a,
   signs: [
     'ENV: RND — realistic data is strictly prohibited (so is realistic flooring)',
     'ENV: UAT — users do not test here. Nobody knows what UAT is for.',
@@ -258,6 +266,8 @@ const L7: LevelDef = {
   memo: 'Tools are approved per version. By the time a version is approved,\nit has been superseded at least twice.\n\nEngineers shall remain a minimum of eighteen (18) months\nbehind the current state of the art. This is called "stability."',
   quip: 'The vault approves tools after they\'re obsolete. Claude Code is in there, still waiting on v0.2 approval.',
   outro: 'Vault emptied. The approved-version list has marked itself obsolete.',
+  wallColor: 0x5e6167,
+  accentTiles: 0x4a5568,
   tool: 'claude',
   toolQuip: '"v0.2 was approved today. I\'m on v3. Let\'s go." — AGENTIC DASH acquired! Press DASH (Shift) to blast through Security Bots.',
   signs: [
@@ -293,6 +303,8 @@ const L8: LevelDef = {
   memo: 'You now face the fused form of the Waterfall Overlord,\nthe Change Advisory Board, and the Quarterly Review.\n\nThe committee includes a rotating seat for someone who joined late,\nmuted themselves immediately, and has not been seen since.\n\nSTOMP THE HEAD when the committee leans in to review you.\nUse everything they locked away.',
   quip: 'One committee to end them all. Copilot, Codex, Claude — let\'s ship it.',
   outro: 'The boring era is over.',
+  wallColor: 0x474439,
+  accentTiles: 0x6b3b32,
   boss: 'steering',
   signs: ['FINAL AGENDA ITEM: you. (Stomp the head when it leans in. Beam the paperwork. Dash the field.)'],
   rows: [

@@ -193,6 +193,7 @@ export class SteeringBoss implements Boss {
   private shield: THREE.Mesh;
   private phaseAnnounced = 0;
   private hitFlash = 0;
+  private dashHitCd = 0;
 
   constructor(worldWidth: number) {
     this.bossX = worldWidth - 9;
@@ -262,7 +263,9 @@ export class SteeringBoss implements Boss {
       ctx.shake(0.08);
     }
 
-    // phase 3 shield: push non-dashing player out
+    // phase 3 shield: push non-dashing player out; dashing THROUGH the
+    // committee is the only thing that hurts it now
+    this.dashHitCd -= dt;
     if (phase === 3 && !this.defeated) {
       (this.shield.material as THREE.MeshBasicMaterial).opacity = 0.14 + Math.sin(ctx.elapsed * 6) * 0.05;
       const dx = p.x - this.bossX;
@@ -270,10 +273,14 @@ export class SteeringBoss implements Boss {
         p.x = this.bossX + Math.sign(dx || -1) * 4.45;
         if (Math.abs(p.vx) > 2) p.vx = Math.sign(dx || -1) * 2;
       }
+      if (Math.abs(dx) < 2.6 && p.dashTime > 0 && this.dashHitCd <= 0) {
+        this.dashHitCd = 1.2;
+        this.stompHead(ctx); // a dash through the committee counts
+      }
     }
 
-    // body contact hurts
-    if (Math.abs(p.x - this.bossX) < 2.2 && p.cy < 4 && !p.invulnerable) {
+    // body contact hurts (dashing through is exempt)
+    if (Math.abs(p.x - this.bossX) < 2.2 && p.cy < 4 && !p.invulnerable && p.dashTime <= 0) {
       p.hurt(ctx, this.bossX);
     }
 
@@ -283,7 +290,7 @@ export class SteeringBoss implements Boss {
   }
 
   headBox(): { x: number; y: number; w: number; h: number } | null {
-    if (this.defeated || !this.vulnerable) return null;
+    if (this.defeated || !this.vulnerable || this.phase() === 3) return null;
     const wp = new THREE.Vector3();
     this.overlord.head.getWorldPosition(wp);
     return { x: wp.x, y: wp.y - 0.5, w: 1.6, h: 1.2 };
