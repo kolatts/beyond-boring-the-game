@@ -95,7 +95,7 @@ anyway).
 
 ## Credits
 
-Built for the [Beyond Boring Discord](https://discord.gg/beyondboring) —
+Built for the [Beyond Boring Discord](https://discord.gg/tADvygJJgV) —
 source material lovingly mined from the pncli
 [Mandatory Compliance NOTICE](https://github.com/kolatts/pncli/blob/main/site/src/pages/notice.astro).
 The boring era is over.
